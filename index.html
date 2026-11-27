@@ -8,31 +8,25 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: #f6f6f6;
+      overflow: hidden;
+      background: #f6f6f6; /* Change to 'transparent' if you want it to match your SharePoint section background */
     }
 
     .tradingview-widget-container {
       width: 100%;
     }
 
-    /* Keeps the widget height tight with no extra space underneath */
+    /* Locks the widget to a single 46px row on both desktop and mobile */
     .tradingview-widget-container__widget,
     .tradingview-widget-container iframe {
       height: 46px !important;
       width: 100% !important;
+      display: block;
     }
 
-    /* Hides the attribution completely */
+    /* Hides the attribution text completely */
     .tradingview-widget-copyright {
       display: none !important;
-    }
-
-    /* Expands height on narrow screens when the ticker wraps into two rows */
-    @media (max-width: 600px) {
-      .tradingview-widget-container__widget,
-      .tradingview-widget-container iframe {
-        height: 72px !important;
-      }
     }
   </style>
 </head>
