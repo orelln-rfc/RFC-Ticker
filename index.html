@@ -11,50 +11,23 @@
       background: #f6f6f6;
     }
 
-    /* Main container: stacks the ticker on top and attribution on bottom */
     .tradingview-widget-container {
-      display: flex;
-      flex-direction: column;
       width: 100%;
     }
 
-    /* Snaps the widget height tight so there isn't a weird empty gap below it */
+    /* Keeps the widget height tight with no extra space underneath */
     .tradingview-widget-container__widget,
     .tradingview-widget-container iframe {
       height: 46px !important;
       width: 100% !important;
     }
 
-    /* Attribution alignment */
+    /* Hides the attribution completely */
     .tradingview-widget-copyright {
-      display: inline-block !important;
-      
-      /* CHANGE THIS TO MOVE IT: 
-         flex-start = flush left
-         center     = centered
-         flex-end   = flush right 
-      */
-      align-self: flex-end !important; 
-      
-      margin: 4px 12px !important;
-      padding: 2px 4px;
-      background: none !important;
-      font: 12px/1.4 Arial, sans-serif !important;
-      width: auto !important; /* Overrides TradingView's default 100% width so align-self works */
+      display: none !important;
     }
 
-    /* Clean styling for the link and text without needing inline styles */
-    .tradingview-widget-copyright a,
-    .tradingview-widget-copyright span {
-      color: #5a5d66 !important;
-    }
-
-    .tradingview-widget-copyright a {
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    /* Mobile adjustment: TradingView wraps the ticker into two rows on narrow screens */
+    /* Expands height on narrow screens when the ticker wraps into two rows */
     @media (max-width: 600px) {
       .tradingview-widget-container__widget,
       .tradingview-widget-container iframe {
